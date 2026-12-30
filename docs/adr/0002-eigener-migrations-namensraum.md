@@ -1,0 +1,3 @@
+# Eigener Migrations-Namensraum ab 900001
+
+Wallos merkt sich gelaufene Migrationen nur per Dateiname. Im ersten Fork kollidierten dadurch `000062`–`000064` mit gleichnamigen, aber inhaltlich anderen Upstream-Migrationen: Eine DB, die die Fork-Version gesehen hatte, hätte die Upstream-Migrationen stillschweigend übersprungen. Eigene Migrationen heißen deshalb `migrations/9xxxxx.php` (beginnend bei `900001`), liegen weit außerhalb von Upstreams fortlaufender Nummerierung und prüfen vor jeder Änderung, ob sie schon angewendet ist (z.B. per `PRAGMA table_info`), damit sie auf jedem Upstream-Stand gefahrlos laufen.
