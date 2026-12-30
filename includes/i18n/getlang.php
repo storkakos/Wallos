@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../fork/bootstrap.php';
+
 // resolve_language() is strictly more permissive than the two lookups this
 // used to do: every value that worked before still answers the same file, and a
 // tag that did not - "de-DE" from a browser, "pt-BR" from an identity provider -
@@ -8,6 +10,10 @@ $lang = isset($_COOKIE['language']) ? resolve_language($_COOKIE['language']) : "
 
 function translate($text, $translations)
 {
+    $forkText = fork_translation_override($text, $translations);
+    if ($forkText !== null) {
+        return $forkText;
+    }
     if (array_key_exists($text, $translations)) {
         return $translations[$text];
     } else {
@@ -15,7 +21,7 @@ function translate($text, $translations)
         if (array_key_exists($text, $i18n)) {
             return $i18n[$text];
         } else {
-            return "[i18n String Missing]";
+            return fork_translation_fallback($text) ?? "[i18n String Missing]";
         }
     }
 }
