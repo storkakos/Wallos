@@ -1,6 +1,7 @@
 <?php
 error_reporting(E_ERROR | E_PARSE);
 require_once '../../includes/connect_endpoint.php';
+require_once '../../includes/fork/bootstrap.php';
 require_once '../../includes/validate_endpoint.php';
 require_once '../../includes/inputvalidation.php';
 require_once '../../includes/getsettings.php';
@@ -476,6 +477,7 @@ if ($stmt->execute()) {
     saveSubscriptionPayers($db, $savedSubscriptionId, $payerIds);
     saveSubscriptionCategories($db, $savedSubscriptionId, $categoryIds);
     wallos_save_anchor_date($db, $savedSubscriptionId, $previousNextPayment, $startDate);
+    fork_hook('subscription.saved', $db, $savedSubscriptionId, $_POST, $userId);
 
     // The logo was just replaced: drop the previous files if nothing else uses them.
     if ($isEdit && $logo != "") {

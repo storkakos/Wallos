@@ -315,6 +315,7 @@ $potentialMonthlySavings = get_upcoming_cancellations_monthly_value($upcomingCan
       ?>
     </div>
   </section>
+  <?php fork_hook('stats.after_overview', $db, $code, $totalCostPerMonth, $subscriptions, $i18n); ?>
 
   <?php
   if ($showTrendsSection) {

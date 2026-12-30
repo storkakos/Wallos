@@ -28,6 +28,7 @@
 */
 
 require_once __DIR__ . '/inputvalidation.php';
+require_once __DIR__ . '/fork/bootstrap.php';
 require_once __DIR__ . '/payment_schedule.php';
 require_once __DIR__ . '/budget_period_calculations.php';
 require_once __DIR__ . '/subscription_payers.php';
@@ -130,7 +131,7 @@ function wallos_export_user_data($db, $userId, $logoDir, $embedImages = true)
     $subscriptions = [];
     foreach ($rows as $row) {
         $cycle = (int) $row['cycle'];
-        $subscriptions[] = [
+        $subscriptions[] = fork_filter('export.subscription', [
             'id' => $row['id'],
             'name' => wallos_data_plain($row['name']),
             'price' => (float) $row['price'],
@@ -156,7 +157,7 @@ function wallos_export_user_data($db, $userId, $logoDir, $embedImages = true)
             'logo' => $addImage($row['logo']),
             'logo_variant' => $addImage($row['logo_variant']),
             'logo_text_color' => $row['logo_text_color'],
-        ];
+        ], $row);
     }
 
     // The recorded costs behind the statistics trend.
@@ -516,7 +517,7 @@ function wallos_import_records($db, $userId, array $data, $logoDir, array &$writ
         $textColor = $subscription['logo_text_color'] ?? null;
         $startDate = wallos_import_optional_date($subscription, 'start_date', $where);
 
-        $newId = wallos_import_insert($db, 'subscriptions', [
+        $newId = wallos_import_insert($db, 'subscriptions', fork_filter('import.subscription', [
             'name' => $name,
             'price' => (float) $price,
             'currency_id' => $currencyId,
@@ -542,7 +543,7 @@ function wallos_import_records($db, $userId, array $data, $logoDir, array &$writ
             'logo_variant' => wallos_import_image($subscription['logo_variant'] ?? null, $images, $logoDir, $written),
             'logo_text_color' => in_array($textColor, ['dark', 'light'], true) ? $textColor : null,
             'user_id' => $userId,
-        ]);
+        ], $subscription));
         saveSubscriptionPayers($db, $newId, $payerIds);
         saveSubscriptionCategories($db, $newId, $categoryIds);
         $subscriptionMap[$subscription['id']] = $newId;

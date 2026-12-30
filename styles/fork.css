@@ -1,1 +1,33 @@
 /* Eigene Styles des Patch-Stapels; wird nach allen Upstream-Styles geladen. */
+
+/* Einnahmen: grün, mit Pluszeichen am Betrag */
+.subscription.income,
+.subscription-item.income,
+.calendar-event.income {
+  border-left: 3px solid var(--success-color);
+}
+
+.subscription.income .price .value,
+.subscription-item.income .subscription-item-price,
+.calendar-event.income .calendar-event-price {
+  color: var(--success-color);
+}
+
+.subscription.income .price .value::before,
+.subscription-item.income .subscription-item-price::before,
+.calendar-event.income .calendar-event-price::before {
+  content: "+ ";
+}
+
+/* Kacheln für Einnahmen und Saldo */
+.fork-income-tile span,
+.fork-income-tile .subscription-item-value,
+.fork-positive span,
+.fork-positive .subscription-item-value {
+  color: var(--success-color);
+}
+
+.fork-negative span,
+.fork-negative .subscription-item-value {
+  color: var(--error-color);
+}

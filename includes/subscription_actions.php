@@ -5,6 +5,7 @@ require_once __DIR__ . '/logo_cleanup.php';
 require_once __DIR__ . '/payment_schedule.php';
 require_once __DIR__ . '/subscription_payers.php';
 require_once __DIR__ . '/subscription_categories.php';
+require_once __DIR__ . '/fork/bootstrap.php';
 
 /** Returns the id of the copy, or false when the subscription is not the user's or the insert fails. */
 function wallos_clone_subscription($db, $userId, $subscriptionId)
@@ -57,6 +58,7 @@ function wallos_clone_subscription($db, $userId, $subscriptionId)
         $clonedId = $db->lastInsertRowID();
         saveSubscriptionPayers($db, $clonedId, getPayersBySubscription($db, [$subscriptionToClone])[$subscriptionToClone['id']] ?? []);
         saveSubscriptionCategories($db, $clonedId, getCategoriesBySubscription($db, [$subscriptionToClone])[$subscriptionToClone['id']] ?? []);
+        fork_hook('subscription.saved', $db, $clonedId, $subscriptionToClone, $userId);
         return $clonedId;
     }
 
@@ -111,13 +113,13 @@ function wallos_bulk_edit_subscriptions($db, $userId, $ids, $action, $value, $lo
         return false;
     }
 
-    $updates = [
+    $updates = fork_filter('subscriptions.bulk_updates', [
         'enable_notifications' => "notify = 1",
         'disable_notifications' => "notify = 0",
         'set_notify_days' => "notify = 1, notify_days_before = :value",
         'set_category' => "category_id = :value",
         'set_payment_method' => "payment_method_id = :value",
-    ];
+    ]);
 
     if ($action === 'set_notify_days' && ($value === null || $value < -1 || $value > 180)) {
         return false;

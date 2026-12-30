@@ -472,6 +472,7 @@ while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
                             </div>
                         </div>
                     <?php } ?>
+                    <?php fork_hook('dashboard.tiles', $db, $currencies[$userData['main_currency']]['code'], $totalCostPerMonth, $subscriptions, $i18n); ?>
                 </div>
             </div>
         </div>

@@ -1,6 +1,7 @@
 <?php
 set_time_limit(330);
 require_once '../../includes/connect_endpoint.php';
+require_once '../../includes/fork/bootstrap.php';
 require_once '../../includes/validate_endpoint.php';
 
 // Authentication and CSRF validation are complete. Do not block other requests
@@ -94,6 +95,7 @@ $subscriptions = [];
 while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
     $subscriptions[] = $row;
 }
+$subscriptions = fork_filter('expenses.rows', $subscriptions, $db, $userId);
 
 if (empty($subscriptions)) {
     echo json_encode(["success" => false, "message" => translate('error', $i18n)]);

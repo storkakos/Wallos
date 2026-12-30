@@ -28,6 +28,7 @@ It returns:
 */
 
 require_once '../../includes/connect_endpoint.php';
+require_once '../../includes/fork/bootstrap.php';
 require_once '../../includes/budget_period_calculations.php';
 
 header('Content-Type: application/json; charset=UTF-8');
@@ -113,6 +114,7 @@ $subscriptions = [];
 while ($subsResult && ($subscription = $subsResult->fetchArray(SQLITE3_ASSOC))) {
     $subscriptions[] = $subscription;
 }
+$subscriptions = fork_filter('expenses.rows', $subscriptions, $db, $userId);
 
 $amountNeededFromReference = computeAmountNeededInPeriod(
     $subscriptions,

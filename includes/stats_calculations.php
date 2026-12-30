@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/budget_period_calculations.php';
+require_once __DIR__ . '/fork/bootstrap.php';
 require_once __DIR__ . '/currency_rates.php';
 require_once __DIR__ . '/default_names.php';
 require_once __DIR__ . '/subscription_payers.php';
@@ -175,6 +176,7 @@ if ($result) {
     while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
         $subscriptions[] = $row;
     }
+    $subscriptions = fork_filter('expenses.rows', $subscriptions, $db, $userId);
     if (isset($subscriptions)) {
         $replacementSubscriptions = array();
         $payersBySubscription = getPayersBySubscription($db, $subscriptions);

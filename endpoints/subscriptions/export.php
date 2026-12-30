@@ -1,5 +1,6 @@
 <?php
 require_once '../../includes/connect_endpoint.php';
+require_once '../../includes/fork/bootstrap.php';
 
 if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     die(json_encode([
@@ -56,7 +57,7 @@ while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
         'Active' => $row['inactive'] ? 'No' : 'Yes',
     );
 
-    $subscriptions[] = $subscriptionDetails;
+    $subscriptions[] = fork_filter('csv.subscription', $subscriptionDetails, $row);
 }
 
 die(json_encode([

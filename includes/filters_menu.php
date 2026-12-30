@@ -166,6 +166,8 @@
     </div>
   </div>
 
+  <?php fork_hook('subscriptions.filter_menu', $i18n); ?>
+
   <div class="filtermenu-submenu hide" id="clear-filters">
     <div class="filter-title filter-clear" onClick="clearFilters()">
       <i class="fa-solid fa-times-circle"></i> <?= translate("clear", $i18n) ?>

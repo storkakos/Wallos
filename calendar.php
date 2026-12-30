@@ -293,6 +293,7 @@ if ($weekStartsSunday) {
         }
       }
     }
+    [$totalCostThisMonth, $numberOfSubscriptionsToPayThisMonth, $amountDueThisMonth] = fork_filter('calendar.totals', [$totalCostThisMonth, $numberOfSubscriptionsToPayThisMonth, $amountDueThisMonth], $subscriptions, $rangeStart, $rangeEnd, $today, $db, $userId);
 
     // A day number alone is ambiguous once the grid crosses a month boundary,
     // so name the month on the first cell and wherever a new one starts.
@@ -410,6 +411,7 @@ if ($weekStartsSunday) {
           <span><?= CurrencyFormatter::format($amountDueThisMonth, $code) ?></span>
           <div class="title"><?= translate($periodView ? "amount_due_this_period" : "amount_due", $i18n) ?></div>
         </div>
+        <?php fork_hook('calendar.tiles', $code, $i18n); ?>
       </div>
     </div>
 

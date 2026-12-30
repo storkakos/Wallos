@@ -50,6 +50,7 @@ Example response:
 
 error_reporting(E_ERROR | E_PARSE);
 require_once '../../includes/connect_endpoint.php';
+require_once '../../includes/fork/bootstrap.php';
 require_once '../../includes/inputvalidation.php';
 require_once '../../includes/ssrf_helper.php';
 require_once '../../includes/http_client.php';
@@ -587,6 +588,7 @@ switch ($action) {
             saveSubscriptionCategories($db, $newSubscriptionId, $categoryIds);
             // The defaulted start date (today) says nothing about the billing day.
             wallos_save_anchor_date($db, $newSubscriptionId, null, $_POST['start_date'] ?? null);
+            fork_hook('subscription.saved', $db, $newSubscriptionId, $_POST, $userId);
             $addResponse = [
                 'success' => true,
                 'title' => 'Subscription added',
@@ -929,6 +931,7 @@ switch ($action) {
         $stmtUpdate->bindParam(':userId', $userId, SQLITE3_INTEGER);
 
         if ($stmtUpdate->execute()) {
+            fork_hook('subscription.saved', $db, $subscriptionId, $_POST, $userId);
             if ($payerIds !== null) {
                 saveSubscriptionPayers($db, $subscriptionId, $payerIds);
             }

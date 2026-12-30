@@ -123,6 +123,7 @@ if ($result) {
     $subscriptions[] = $row;
   }
 }
+$subscriptions = fork_filter('subscriptions.list_rows', $subscriptions ?? [], [], $settings);
 
 $payersBySubscription = getPayersBySubscription($db, $subscriptions);
 $categoriesBySubscription = getCategoriesBySubscription($db, $subscriptions);
@@ -238,6 +239,7 @@ $subscriptionsView = (isset($_COOKIE['subscriptionsView']) && $_COOKIE['subscrip
       <option value="set_notify_days"><?= translate('set_notification_timing', $i18n) ?></option>
       <option value="set_category"><?= translate('set_category', $i18n) ?></option>
       <option value="set_payment_method"><?= translate('set_payment_method', $i18n) ?></option>
+      <?php fork_hook('subscriptions.bulk_actions', $i18n); ?>
       <option value="delete"><?= translate('delete', $i18n) ?></option>
     </select>
     <select id="bulk-notify-days" hidden>
@@ -464,6 +466,8 @@ $subscriptionsView = (isset($_COOKIE['subscriptionsView']) && $_COOKIE['subscrip
         <div id="logo-search-images"></div>
       </div>
     </div>
+
+    <?php fork_hook('subscription.form', $i18n); ?>
 
     <div class="form-group-inline">
       <input type="number" step="0.01" id="price" name="price" autocomplete="off"

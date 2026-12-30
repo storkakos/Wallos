@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../includes/http_client.php';
 set_time_limit(300);
 require_once 'validate.php';
 require_once __DIR__ . '/../../includes/connect_endpoint_crontabs.php';
+require_once __DIR__ . '/../../includes/fork/bootstrap.php';
 require_once __DIR__ . '/../../includes/ssrf_helper.php';
 
 if (php_sapi_name() === 'cli') {
@@ -152,6 +153,7 @@ foreach ($allAiSettings as $aiSettings) {
     while ($row = $subResult->fetchArray(SQLITE3_ASSOC)) {
         $subscriptions[] = $row;
     }
+    $subscriptions = fork_filter('expenses.rows', $subscriptions, $db, $tempUserId);
 
     if (empty($subscriptions)) {
         $failures[] = ['user_id' => $tempUserId, 'reason' => 'no active subscriptions'];

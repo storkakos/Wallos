@@ -1,5 +1,6 @@
 <?php
 require_once '../../includes/connect_endpoint.php';
+require_once '../../includes/fork/bootstrap.php';
 require_once '../../includes/markdown.php';
 require_once '../../includes/subscription_payers.php';
 require_once '../../includes/subscription_categories.php';
@@ -45,7 +46,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
             $subscriptionData['paid_at'] = $row['paid_at'];
             $subscriptionData['anchor_date'] = $row['anchor_date'];
 
-            $subscriptionJson = json_encode($subscriptionData);
+            $subscriptionJson = json_encode(fork_filter('subscription.get', $subscriptionData, $row));
             header('Content-Type: application/json');
             echo $subscriptionJson;
         } else {

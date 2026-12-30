@@ -1,5 +1,6 @@
 <?php
 require_once '../../includes/connect_endpoint.php';
+require_once '../../includes/fork/bootstrap.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -180,6 +181,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
       $subscriptions[] = $row;
     }
   }
+  $subscriptions = fork_filter('subscriptions.list_rows', $subscriptions ?? [], $_GET, $settings);
 
   $payersBySubscription = getPayersBySubscription($db, $subscriptions);
   $categoriesBySubscription = getCategoriesBySubscription($db, $subscriptions);
@@ -294,7 +296,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
     'success' => true,
     'total' => count($subscriptions),
     'mobile_navigation' => $mobileNavigation,
-    'subscriptions' => buildSubscriptionsPayload(
+    'subscriptions' => fork_filter('subscriptions.list_items', buildSubscriptionsPayload(
       $print ?? [],
       $sort,
       $categories,
@@ -305,7 +307,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
       $settings['showSubscriptionProgress'],
       $currencies,
       $lang
-    ),
+    ), $db, $userId),
     'folders' => buildFolderStats($db, $userId, $folders ?? [], $mainCurrencyId, $currencies, $i18n),
     'labels' => $labels,
     'icons' => $icons,

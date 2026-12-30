@@ -31,5 +31,6 @@
             id="sort-alphanumeric"><?= translate('alphanumeric', $i18n) ?></li>
         <li <?= $sortOrder == "renewal_type" ? 'class="selected"' : "" ?> onClick="setSortOption('renewal_type')"
             id="sort-renewal_type"><?= translate('renewal_type', $i18n) ?></li>
+        <?php fork_hook('subscriptions.sort_options', $sortOrder, $i18n); ?>
     </ul>
 </div>
