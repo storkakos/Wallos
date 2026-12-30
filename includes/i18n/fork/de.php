@@ -1,8 +1,70 @@
 <?php
+/*
+  Deutsches Overlay. Siehe GLOSSARY.md: Ein Eintrag ist eine Ausgabe oder eine
+  Einnahme; "Abo" nur für Ausgaben. Texte zu Kosten und Statistik stehen beim
+  Einnahmen-Feature, nicht hier.
+*/
 
 return [
     'php' => [
+        // Oberbegriff: Abonnement -> Eintrag
+        "subscriptions" => "Einträge",
+        "subscriptions_count" => "Einträge",
+        "your_subscriptions" => "Ihre Einträge",
+        "subscription" => "Eintrag",
+        "no_subscriptions_yet" => "Keine Einträge hinzugefügt",
+        "add_first_subscription" => "Ersten Eintrag hinzufügen",
+        "new_subscription" => "Neuer Eintrag",
+        "inactive" => "Eintrag deaktivieren",
+        "no_matching_subscriptions" => "Keine passenden Einträge gefunden",
+        "add_subscription" => "Eintrag hinzufügen",
+        "edit_subscription" => "Eintrag bearbeiten",
+        "subscription_name" => "Bezeichnung des Eintrags",
+        "enable_notifications" => "Benachrichtigungen für diesen Eintrag aktivieren",
+        "cant_convert_currency" => "Sie verwenden mehrere Währungen für Ihre Einträge. Um gültige und genaue Statistiken zu erhalten, legen Sie bitte einen Fixer-API-Schlüssel auf der Einstellungsseite fest.",
+        "oldest_subscription" => "Ältester Eintrag (Jahre)",
+        "average_subscription_age" => "Durchschnittliches Alter der Einträge (Jahre)",
+        "new_subscriptions_per_year" => "Neue Einträge pro Jahr",
+        "cant_delete_member_in_use" => "Mitglied mit Eintrag kann nicht gelöscht werden",
+        "household_info" => "Über das E-Mail-Feld können die Haushaltsmitglieder über anstehende Fälligkeiten benachrichtigt werden.",
+        "cant_delete_category_in_use" => "Kategorie mit zugeordnetem Eintrag kann nicht gelöscht werden",
+        "cant_delete_currency_in_use" => "Währungen, die in Einträgen genutzt werden, können nicht gelöscht werden",
+        "ai_recommendations_info" => "AI Empfehlungen werden basierend auf Ihren Einträgen und Haushaltsmitgliedern generiert.",
+        "may_take_time" => "Je nach Anbieter, Modell und Anzahl der Einträge kann die Generierung von Empfehlungen einige Zeit in Anspruch nehmen.",
+        "calculate_monthly_price" => "Berechne und zeige monatlichen Preis für alle Einträge an",
+        "show_subscription_progress" => "Fortschritt bis zur Fälligkeit anzeigen",
+        "disabled_subscriptions" => "Deaktivierte Einträge",
+        "hide_disabled_subscriptions" => "Deaktivierte Einträge verstecken",
+        "show_disabled_subscriptions_at_the_bottom" => "Deaktivierte Einträge am Ende anzeigen",
+        "export_subscriptions" => "Einträge exportieren",
+        "data_transfer_info" => "Die Datei enthält deine Einträge, Kategorien, Währungen, Zahlungsmethoden, Haushaltsmitglieder, Ordner, Budgets und Logos. Der Import ersetzt all das: Was du jetzt hast, wird gelöscht.",
+        "import_data_confirm" => "Der Import ERSETZT deine Daten. Deine aktuellen Einträge, Kategorien, Währungen, Zahlungsmethoden, Haushaltsmitglieder, Ordner und Budgets werden endgültig gelöscht und durch den Inhalt dieser Datei ersetzt. Fortfahren?",
+        "import_data_success" => "Import abgeschlossen. Deine Daten wurden ersetzt. Importierte Einträge: {added}.",
+        "delete_account_info" => "Mit dem Löschen Ihres Kontos werden auch alle Ihre Einträge und Einstellungen gelöscht.",
+        "category_in_use" => "Kategorie wird in Einträgen verwendet und kann nicht gelöscht werden",
+        "currency_in_use" => "Währung wird in Einträgen verwendet und kann nicht gelöscht werden.",
+        "household_in_use" => "Haushaltsmitglied wird in Einträgen verwendet und kann nicht gelöscht werden",
+        "notification_renewals_intro" => "Die folgenden Einträge sind demnächst fällig:",
+        "notification_renewals_intro_named" => "%s, die folgenden Einträge sind demnächst fällig:",
+        "subscription_updated_successfuly" => "Eintrag erfolgreich aktualisiert",
+        "subscription_added_successfuly" => "Eintrag erfolgreich hinzugefügt",
+        "error_deleting_subscription" => "Eintrag konnte nicht gelöscht werden.",
+        "delete_user_info" => "Durch das Löschen eines Benutzers werden auch alle seine Einträge und Einstellungen gelöscht.",
+        "auth_tagline_sub" => "Behalten Sie Ihre Einträge im Blick, sehen Sie Ihre Ausgaben und verpassen Sie keine Fälligkeit.",
+        "folders_explanation" => "Fassen Sie Ihre Einträge in farbigen Ordnern zusammen, wie Taschen für Zahlungen, und filtern Sie sie mit einem Fingertipp auf der Seite „Einträge“.",
+        "subscription_deleted" => "Eintrag erfolgreich gelöscht",
+        // Kündigungen betreffen nur Abos und bleiben bei Upstream.
     ],
     'js' => [
+        "error_reloading_subscription" => "Fehler beim Aktualisieren des Eintrags:",
+        "subscription_deleted" => "Eintrag gelöscht",
+        "error_deleting_subscription" => "Fehler beim Löschen des Eintrags",
+        "failed_to_load_subscription" => "Fehler beim Laden des Eintrags",
+        "edit_subscription" => "Eintrag bearbeiten",
+        "add_subscription" => "Eintrag hinzufügen",
+        "confirm_delete_subscription" => "Sind Sie sicher, dass Sie diesen Eintrag löschen möchten?",
+        "no_subscriptions_selected" => "Keine Einträge ausgewählt",
+        "confirm_bulk_delete" => "{count} Eintrag/Einträge löschen? Dies kann nicht rückgängig gemacht werden.",
+        "bulk_action_success" => "{count} Eintrag/Einträge aktualisiert",
     ],
 ];

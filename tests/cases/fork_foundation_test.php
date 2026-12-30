@@ -111,3 +111,20 @@ wallos_test('fork migrations live in their own namespace and can run twice', fun
         $db->close();
     }
 });
+
+wallos_test('every overlay key exists upstream or is listed as a fork-only key', function () {
+    // Ein Tippfehler im Schlüssel würde sonst still nichts übersetzen.
+    foreach (glob(WALLOS_ROOT . '/includes/i18n/fork/*.php') as $file) {
+        $lang = basename($file, '.php');
+        $overlay = require $file;
+        $upstream = fork_test_upstream($lang);
+        $forkOnly = $overlay['fork_only'] ?? [];
+        foreach (array_keys($overlay['php']) as $key) {
+            assert_true(array_key_exists($key, $upstream) || in_array($key, $forkOnly, true), $lang . ': ' . $key . ' exists upstream');
+        }
+        $js = file_get_contents(WALLOS_ROOT . '/scripts/i18n/' . $lang . '.js');
+        foreach (array_keys($overlay['js']) as $key) {
+            assert_true(preg_match('/^\s*' . preg_quote($key, '/') . '\s*:/m', $js) === 1 || in_array($key, $forkOnly, true), $lang . ' js: ' . $key . ' exists upstream');
+        }
+    }
+});

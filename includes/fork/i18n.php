@@ -2,7 +2,8 @@
 /*
   Übersetzungs-Overlay.
 
-  includes/i18n/fork/<lang>.php liefert ['php' => [...], 'js' => [...]].
+  includes/i18n/fork/<lang>.php liefert ['php' => [...], 'js' => [...]] und
+  optional 'fork_only' => [...] für Schlüssel, die Upstream nicht kennt.
   Ein Overlay-Eintrag gewinnt gegen Upstream (so werden z.B. "Abos" zu
   "Einträgen"). Für Sprachen ohne eigenes Overlay füllt das englische nur
   Schlüssel auf, die Upstream nicht kennt, und überschreibt nichts.
