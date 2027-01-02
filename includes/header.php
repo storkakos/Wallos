@@ -196,6 +196,7 @@ $mobileNavigation = $settings['mobile_nav'] ? "mobile-navigation" : "";
             <a href="calendar.php" class="mobileNavigationHideOnMobile">
                 <?php include "images/siteicons/svg/mobile-menu/calendar.php"; ?>
                 <?= translate('calendar', $i18n) ?></a>
+            <?php fork_hook('nav.dropdown', $i18n); ?>
             <a href="stats.php" class="mobileNavigationHideOnMobile">
               <?php include "images/siteicons/svg/mobile-menu/statistics.php"; ?>
               <?= translate('stats', $i18n) ?></a>
@@ -257,6 +258,7 @@ $mobileNavigation = $settings['mobile_nav'] ? "mobile-navigation" : "";
           <?php include "images/siteicons/svg/mobile-menu/calendar.php"; ?>
           <?= translate('calendar', $i18n) ?>
         </a>
+        <?php fork_hook('nav.mobile', $i18n, $page); ?>
         <a href="stats.php" class="nav-link <?= $statsClass ?>" title="<?= translate('stats', $i18n) ?>">
           <?php include "images/siteicons/svg/mobile-menu/statistics.php"; ?>
           <?= translate('stats', $i18n) ?>

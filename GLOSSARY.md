@@ -48,6 +48,10 @@ _Avoid_: Abrechnungszeitraum, Pay Period, Budget Period, Monat
 Einnahmen minus Ausgaben innerhalb eines Gehaltszeitraums.
 _Avoid_: Cashflow, Bilanz, Überschuss
 
+**Checkliste**:
+Alle Zahlungen aktiver Einträge eines Kalendermonats in einer Liste, um sie mit dem Konto abzugleichen; bezahlt markiert wird dort nur die aktuelle Fälligkeit.
+_Avoid_: To-do-Liste, Monatsübersicht
+
 **Budget**:
 Eine Obergrenze für Ausgaben in einem Gehaltszeitraum; Einnahmen zählen nicht hinein.
 _Avoid_: Limit

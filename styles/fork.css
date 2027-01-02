@@ -31,3 +31,363 @@
 .fork-negative .subscription-item-value {
   color: var(--error-color);
 }
+
+/* Monats-Checkliste */
+.fork-checklist .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.fork-checklist-months {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.fork-checklist-months h1 {
+  margin: 0 8px;
+  min-width: 11ch;
+  text-align: center;
+  font-size: 1.6em;
+}
+
+.fork-checklist-months a.button {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.3em;
+  background-color: var(--box-background-color);
+  color: var(--text-color);
+  border: 1px solid var(--box-border-color);
+}
+
+.fork-checklist-months a.button:last-child:not([aria-label]) {
+  font-size: 1em;
+}
+
+.fork-checklist-tiles {
+  margin-bottom: 20px;
+}
+
+.fork-checklist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+}
+
+.fork-checklist-bar button[hidden] {
+  display: none;
+}
+
+.fork-checklist-scroll {
+  overflow-x: auto;
+}
+
+.fork-checklist-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--box-background-color);
+  border: 1px solid var(--box-border-color);
+  border-radius: 16px;
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+}
+
+.fork-checklist-table th,
+.fork-checklist-table td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--box-border-color);
+}
+
+.fork-checklist-table thead th {
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.fork-checklist-table tbody tr:last-child th,
+.fork-checklist-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.fork-checklist-table .fork-checklist-name {
+  font-weight: 500;
+}
+
+.fork-checklist-table .fork-checklist-date,
+.fork-checklist-table .fork-checklist-type {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.fork-checklist-table .fork-checklist-amount {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fork-checklist-row.income .fork-checklist-amount {
+  color: var(--success-color);
+}
+
+.fork-checklist-check {
+  width: 44px;
+}
+
+.fork-checklist-check input[type="checkbox"] {
+  /* Upstream blendet Checkboxen für seine Schalter aus (opacity 0). */
+  opacity: 1;
+  position: static;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--main-color);
+}
+
+.fork-checklist-row.paid th,
+.fork-checklist-row.paid td:not(.fork-checklist-check) {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.fork-checklist-row.paid .fork-checklist-overdue {
+  display: none !important;
+}
+
+.fork-checklist-overdue {
+  margin-left: 6px;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--error-color);
+}
+
+.fork-checklist-calculator {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background-color: var(--box-background-color);
+  border: 1px solid var(--box-border-color);
+  border-radius: 16px;
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fork-checklist-calculator h2 {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.fork-calc-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.fork-calc-line input {
+  width: 180px;
+  min-height: 44px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.fork-calc-result {
+  padding-top: 12px;
+  border-top: 2px solid var(--box-border-color);
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+.fork-calc-result strong {
+  font-size: 1.5em;
+}
+
+.fork-calc-result strong.fork-calc-pending {
+  font-size: 1em;
+  color: var(--text-muted);
+}
+
+.fork-positive-text {
+  color: var(--success-color);
+}
+
+.fork-negative-text {
+  color: var(--error-color);
+}
+
+.fork-calc-hint,
+.fork-checklist-empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+/* Checkliste auf schmalen Bildschirmen: Kopf in einer Zeile, Kacheln kompakt,
+   jede Tabellenzeile als Listenzeile (Haken | Name, Datum · Art | Betrag). */
+.fork-checklist-months a.button {
+  width: auto;
+  flex: none;
+  padding: 0 14px;
+}
+
+@media (max-width: 600px) {
+  .fork-checklist-months {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .fork-checklist-months h1 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 1.35em;
+  }
+
+  .fork-checklist-months a.button:not([aria-label]) {
+    flex-basis: 100%;
+  }
+
+  .fork-checklist-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .fork-checklist-tiles .statistic {
+    flex-basis: auto;
+    padding: 12px 10px 14px;
+  }
+
+  .fork-checklist-tiles .statistic > span {
+    font-size: 22px;
+  }
+
+  .fork-checklist-tiles .statistic:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .fork-checklist-tiles .statistic:last-child > span {
+    font-size: 30px;
+  }
+
+  .fork-checklist-scroll {
+    overflow: visible;
+  }
+
+  .fork-checklist-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .fork-checklist-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .fork-checklist-table tbody {
+    display: block;
+  }
+
+  .fork-checklist-table .fork-checklist-row {
+    display: grid;
+    grid-template-columns: 44px auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "check name name amount"
+      "check date type amount";
+    align-items: center;
+    column-gap: 6px;
+    padding: 8px 12px 8px 2px;
+    border-bottom: 1px solid var(--box-border-color);
+  }
+
+  .fork-checklist-table.no-check .fork-checklist-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name name amount"
+      "date type amount";
+    padding-left: 14px;
+  }
+
+  .fork-checklist-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .fork-checklist-table .fork-checklist-row > th,
+  .fork-checklist-table .fork-checklist-row > td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .fork-checklist-table .fork-checklist-check {
+    grid-area: check;
+    width: auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .fork-checklist-table .fork-checklist-name {
+    grid-area: name;
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .fork-checklist-table .fork-checklist-overdue {
+    display: inline-block;
+    margin-left: 0;
+  }
+
+  .fork-checklist-table .fork-checklist-date {
+    grid-area: date;
+    font-size: 0.85em;
+  }
+
+  .fork-checklist-table .fork-checklist-type {
+    grid-area: type;
+    font-size: 0.85em;
+  }
+
+  .fork-checklist-table .fork-checklist-type::before {
+    content: "· ";
+  }
+
+  .fork-checklist-table .fork-checklist-amount {
+    grid-area: amount;
+    padding-left: 8px;
+  }
+
+  .fork-checklist-calculator {
+    padding: 16px;
+  }
+
+  .fork-calc-line input {
+    width: 100%;
+  }
+}
